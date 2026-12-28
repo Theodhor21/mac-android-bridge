@@ -672,16 +672,22 @@ function makePane(side) {
     try {
       const r = await api("/api/list?side=" + side + "&serial=" + encodeURIComponent(serial) + "&path=" + encodeURIComponent(path));
       S.path = r.path; S.items = r.items; S.sel.clear(); S.last = -1; S.render(); S.crumbs();
-    } catch (e) { grid.innerHTML = ""; const m = document.createElement("div"); m.className = "msg"; m.textContent = "Can't open this folder: " + e.message; grid.appendChild(m); }
+    } catch (e) { grid.innerHTML = ""; const m = document.createElement("div"); m.className = "msg"; m.textContent = e.message === "Failed to fetch" || e.message === "Load failed" ? "Mac Android Bridge has been closed. Open it again to continue." : "Can't open this folder: " + e.message; grid.appendChild(m); }
   };
   S.crumbs = () => {
     const c = el.querySelector(".crumbs"); c.innerHTML = "";
-    const parts = S.path.split("/").filter(Boolean);
-    let acc = "";
+    // on the Mac, show "Home › …" instead of /Users/<name>/…
+    let acc = "", rest = S.path;
+    if (side === "mac" && home && (S.path === home || S.path.startsWith(home + "/"))) {
+      const h = document.createElement("span"); h.textContent = "Home"; h.onclick = () => S.open(home); c.appendChild(h);
+      acc = home; rest = S.path.slice(home.length);
+    }
+    const parts = rest.split("/").filter(Boolean);
+    const offset = c.childNodes.length;
     parts.forEach((p, i) => {
       acc += "/" + p;
       const target = acc;
-      if (i) c.appendChild(document.createTextNode("›"));
+      if (i || offset) c.appendChild(document.createTextNode("›"));
       const s = document.createElement("span"); s.textContent = p; s.onclick = () => S.open(target);
       if (side === "phone" && !target.startsWith("/sdcard")) s.onclick = null;
       c.appendChild(s);

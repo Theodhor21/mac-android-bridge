@@ -4,6 +4,14 @@ Copy files **between your Mac and your Android phone, in both directions**, by p
 
 No cloud, no account, no app on the phone: it uses `adb` over USB (or Wi-Fi).
 
+![Mac Android Bridge: your Mac on the left, the phone on the right](docs/screenshot.png)
+
+<details><summary>▶ See it in action (14 s)</summary>
+
+![Selecting three pictures on the phone and copying them to the Mac](docs/demo.gif)
+
+</details>
+
 - **Both directions:** Mac → phone and phone → Mac.
 - **Pick what you want:** click to select, Shift-click for a range, **Select all**. Files or whole folders.
 - **Photo thumbnails** for both sides, read from the photo's built-in preview so even large folders load fast.
